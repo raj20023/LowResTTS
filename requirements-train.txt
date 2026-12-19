@@ -1,0 +1,4 @@
+# Training extras for Colab/Kaggle GPU or local NVIDIA GPU (PyTorch + Piper VITS trainer)
+# Install alongside requirements.txt on a CUDA environment:
+#   pip install "piper-tts[train]==1.9.2"
+piper-tts[train]==1.9.2

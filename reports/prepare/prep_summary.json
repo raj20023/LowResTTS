@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-12-19T09:46:40.612559+00:00",
+  "dataset": "LJSpeech-1.1",
+  "target_sample_rate": 22050,
+  "target_lufs": -20.0,
+  "loudness_methods": {
+    "lufs": 13099
+  },
+  "phonemizer_backend": "piper.phonemize_espeak",
+  "total_input": 13100,
+  "kept": 13099,
+  "dropped": 1,
+  "drop_reasons": {
+    "low_snr": 1
+  },
+  "kept_duration_hours": 23.7962,
+  "holdout": {
+    "utterances": 50,
+    "duration_minutes": 5.33
+  },
+  "subsets": {
+    "30m": {
+      "target_minutes": 30,
+      "utterances": 277,
+      "duration_sec": 1799.71,
+      "duration_minutes": 30.0
+    },
+    "1h": {
+      "target_minutes": 60,
+      "utterances": 557,
+      "duration_sec": 3599.99,
+      "duration_minutes": 60.0
+    },
+    "full": {
+      "target_minutes": 0,
+      "utterances": 13049,
+      "duration_sec": 85346.48,
+      "duration_minutes": 1422.44
+    }
+  },
+  "audit_log": "data\\processed\\ljspeech\\filter_audit.jsonl",
+  "seed": 42
+}

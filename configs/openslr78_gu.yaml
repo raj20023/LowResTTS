@@ -1,0 +1,82 @@
+# Optional low-resource language template (NOT executed in the English POC).
+# Shows how LowResTTS-POC adapts to Gujarati (OpenSLR 78) with a config swap.
+project:
+  name: "LowResTTS-POC-Gujarati-Template"
+  language: "gu-IN"
+  voice_id: "gu_IN-slr78-female-single"
+  speaker_name: "Select single largest female SpeakerID from `tts-poc assess`"
+  is_client_work: false
+
+dataset:
+  name: "OpenSLR-78 (gu_in_female)"
+  url: "https://www.openslr.org/resources/78/gu_in_female.zip"
+  metadata_url: "https://www.openslr.org/resources/78/line_index_female.tsv"
+  license: "CC BY-SA 4.0"
+  format: "openslr_tsv"
+  raw_dir: "data/raw/openslr78_gu_female"
+  metadata_file: "data/raw/openslr78_gu_female/line_index_female.tsv"
+  wavs_dir: "data/raw/openslr78_gu_female/wavs"
+  expected_sample_rate: 48000
+  expected_channels: 1
+  speaker_regex: "^(guf_\\d+)_"
+
+assessment:
+  output_dir: "reports/assess_gu"
+  max_audio_files: 0
+  asr_check:
+    enabled: true
+    model_size: "small"       # multilingual Whisper or ai4bharat/indicconformer_stt_gu
+    sample_count: 100
+    device: "cpu"
+    compute_type: "int8"
+  silence_db_threshold: -40.0
+  clipping_threshold: 0.99
+  min_duration_sec: 1.0
+  max_duration_sec: 15.0
+  expected_script: "gujarati"
+  seed: 42
+
+prepare:
+  output_dir: "data/processed/openslr78_gu"
+  target_sample_rate: 22050
+  target_lufs: -20.0
+  peak_ceiling_db: -1.0
+  trim_top_db: 35.0
+  pad_ms: 80
+  min_duration_sec: 1.0
+  max_duration_sec: 12.0
+  min_snr_db: 15.0
+  max_clip_ratio: 0.005
+  max_silence_ratio: 0.65
+  dedupe_transcripts: false
+  holdout_count: 30
+  seed: 42
+  phonemizer:
+    backend: "espeak-ng"
+    language: "gu"
+    fallback_to_chars: false
+  subsets:
+    - name: "30m"
+      target_minutes: 30
+    - name: "1h"
+      target_minutes: 60
+    - name: "full"
+      target_minutes: 0
+
+training:
+  framework: "piper1-gpl (VITS)"
+  base_checkpoint_repo: "rhasspy/piper-checkpoints"
+  base_checkpoint_path: "en/en_US/hifi_tts_92/medium/epoch=3642-val_mel=0.3319.ckpt"
+  base_checkpoint_config: "en/en_US/hifi_tts_92/medium/config.json"
+  base_checkpoint_license: "CC BY 4.0 (Hi-Fi TTS reader 92, Cori Samuel)"
+  quality: "medium"
+  sample_rate: 22050
+  batch_size: 16
+  max_epochs_by_subset:
+    "30m": 40
+    "1h": 30
+    "full": 20
+  precision: "16-mixed"
+  seed: 42
+  checkpoint_every_epochs: 5
+  output_root: "runs"

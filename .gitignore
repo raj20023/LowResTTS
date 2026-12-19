@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data & model binaries (re-fetched via scripts/)
+data/raw/
+data/processed/
+data/subsets/
+!data/README.md
+models/*
+!models/README.md
+runs/
+*.ckpt
+*.onnx
+*.tar.bz2
+*.zip
+
+# Secrets & env
+.env
+.env.*
+*.pem
+*.key
+
+# Local raw recording copy (tracked cleanly under assets/demo.mp4)
+assate/
+
+# Intermediate eval audio (final 10 real+generated pairs live in samples/)
+reports/eval/synthesized/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

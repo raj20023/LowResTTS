@@ -1,0 +1,41 @@
+{
+  "generated_utc": "2026-12-19T09:35:39.971686+00:00",
+  "voice": "en_US-ljspeech-medium",
+  "device": "CPU (ONNX Runtime)",
+  "cpu_count": 16,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cold_start_ms": 1757.8,
+  "overall_p50_latency_ms": 286.6,
+  "overall_p95_latency_ms": 366.5,
+  "overall_mean_rtf": 0.0379,
+  "realtime_speedup_x": 26.4,
+  "buckets": [
+    {
+      "bucket": "short",
+      "chars": 38,
+      "runs": 5,
+      "mean_audio_sec": 2.515,
+      "p50_latency_ms": 100.7,
+      "p95_latency_ms": 105.6,
+      "mean_rtf": 0.0404
+    },
+    {
+      "bucket": "medium",
+      "chars": 103,
+      "runs": 5,
+      "mean_audio_sec": 7.711,
+      "p50_latency_ms": 286.6,
+      "p95_latency_ms": 290.4,
+      "mean_rtf": 0.0372
+    },
+    {
+      "bucket": "long",
+      "chars": 163,
+      "runs": 5,
+      "mean_audio_sec": 10.038,
+      "p50_latency_ms": 364.1,
+      "p95_latency_ms": 369.9,
+      "mean_rtf": 0.036
+    }
+  ]
+}

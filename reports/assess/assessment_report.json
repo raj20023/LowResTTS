@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "dataset_name": "LJSpeech-1.1",
+    "dataset_license": "Public Domain",
+    "language": "en-US",
+    "is_client_work": false,
+    "generated_utc": "2026-12-19T09:47:37.249558+00:00",
+    "min_duration_sec": 1.0,
+    "max_duration_sec": 12.0,
+    "lufs_backend": "pyloudnorm"
+  },
+  "audio": {
+    "metadata_entries": 13100,
+    "assessed_files": 13100,
+    "missing_files": 0,
+    "unreadable_files": 0,
+    "total_duration_sec": 86117.08,
+    "total_duration_hours": 23.9214,
+    "sample_rates": {
+      "22050": 13100
+    },
+    "channels": {
+      "1": 13100
+    },
+    "subtypes": {
+      "PCM_16": 13100
+    },
+    "duration_sec": {
+      "min": 1.11,
+      "p5": 2.677,
+      "p25": 4.988,
+      "median": 6.764,
+      "mean": 6.574,
+      "p75": 8.39,
+      "p95": 9.725,
+      "max": 10.096
+    },
+    "duration_histogram": {
+      "0-1s": 0,
+      "1-2s": 272,
+      "2-4s": 1674,
+      "4-6s": 3084,
+      "6-8s": 4003,
+      "8-10s": 3877,
+      "10-12s": 190,
+      "12s+": 0
+    },
+    "duration_lt_min": 0,
+    "duration_gt_max": 0,
+    "rms_dbfs": {
+      "min": -29.883,
+      "p5": -25.66,
+      "p25": -24.528,
+      "median": -23.708,
+      "mean": -23.69,
+      "p75": -22.89,
+      "p95": -21.605,
+      "max": -17.655
+    },
+    "lufs": {
+      "min": -30.358,
+      "p5": -25.247,
+      "p25": -24.058,
+      "median": -23.259,
+      "mean": -23.23,
+      "p75": -22.422,
+      "p95": -21.122,
+      "max": -17.769
+    },
+    "silence_ratio": {
+      "min": 0.048,
+      "p5": 0.146,
+      "p25": 0.198,
+      "median": 0.233,
+      "mean": 0.233,
+      "p75": 0.268,
+      "p95": 0.321,
+      "max": 0.561
+    },
+    "noise_floor_dbfs": {
+      "min": -77.349,
+      "p5": -63.325,
+      "p25": -57.923,
+      "median": -52.606,
+      "mean": -53.031,
+      "p75": -48.121,
+      "p95": -43.338,
+      "max": -32.52
+    },
+    "snr_estimate_db": {
+      "min": 14.858,
+      "p5": 24.058,
+      "p25": 28.661,
+      "median": 33.159,
+      "mean": 33.619,
+      "p75": 38.428,
+      "p95": 44.064,
+      "max": 58.298
+    },
+    "spectral_centroid_hz": {
+      "min": 1201.625,
+      "p5": 2083.108,
+      "p25": 2828.798,
+      "median": 3409.87,
+      "mean": 3409.999,
+      "p75": 3978.577,
+      "p95": 4746.336,
+      "max": 6509.007
+    },
+    "clipping": {
+      "threshold": 0.99,
+      "utterances_any_clip": 10,
+      "utterances_gt_0_5pct": 0,
+      "max_clip_ratio": 3.7e-05
+    }
+  },
+  "transcripts": {
+    "total_transcripts": 13100,
+    "empty_transcripts": 0,
+    "unique_char_count": 75,
+    "character_set": " !\"'(),-.:;?ABCDEFGHIJKLMNOPQRSTUVWXYZ[]abcdefghijklmnopqrstuvwxyzàâèéêü’“”",
+    "non_nfc_count": 0,
+    "control_char_count": 0,
+    "smart_or_special_punct_count": 4,
+    "utterances_with_digits": 0,
+    "unknown_chars": {},
+    "duplicate_transcript_groups": 10,
+    "duplicate_extra_utterances": 26,
+    "sample_duplicates": [
+      {
+        "text": "report of the presidents commission on the assassination of president kennedy the warren commission ",
+        "count": 12
+      },
+      {
+        "text": "report of the presidents commission on the assassination of president kennedy",
+        "count": 8
+      },
+      {
+        "text": "and two other justices agreed with him",
+        "count": 2
+      },
+      {
+        "text": "the presidential limousine",
+        "count": 2
+      },
+      {
+        "text": "on april ten nineteen sixty three",
+        "count": 2
+      },
+      {
+        "text": "the curtain rod story",
+        "count": 2
+      },
+      {
+        "text": "the warren commission report by the presidents commission on the assassination of president kennedy",
+        "count": 2
+      },
+      {
+        "text": "the warren commission report by the presidents commission on the assassination of president kennedy ",
+        "count": 2
+      },
+      {
+        "text": "the commission believes however",
+        "count": 2
+      },
+      {
+        "text": "according to secretary dillon",
+        "count": 2
+      }
+    ]
+  },
+  "speaker_consistency": {
+    "unique_speaker_ids": 1,
+    "speaker_counts": {
+      "single_speaker": 13100
+    },
+    "spectral_centroid_mean_hz": 3410.0,
+    "spectral_centroid_std_hz": 804.7,
+    "spectral_centroid_cv": 0.236,
+    "rms_dbfs_std": 1.244
+  },
+  "asr_roundtrip": {
+    "status": "completed",
+    "model": "faster-whisper (tiny.en, cpu/int8)",
+    "sample_count": 100,
+    "mean_cer": 0.0488,
+    "median_cer": 0.0,
+    "mean_wer": 0.0734,
+    "median_wer": 0.0,
+    "high_mismatch_count_wer_gt_0_25": 9,
+    "worst_examples": [
+      {
+        "utt_id": "LJ048-0206",
+        "wer": 0.5,
+        "cer": 0.184,
+        "reference": "As the motorcade approached Elm Street",
+        "asr_hypothesis": "as the motorcade approach down the street."
+      },
+      {
+        "utt_id": "LJ002-0250",
+        "wer": 0.375,
+        "cer": 0.167,
+        "reference": "Their conduct too was orderly on the whole.",
+        "asr_hypothesis": "Their conduct too was orderly arm-a-hole."
+      },
+      {
+        "utt_id": "LJ036-0065",
+        "wer": 0.375,
+        "cer": 0.318,
+        "reference": "Oswald lived at ten twenty-six North Beckley.",
+        "asr_hypothesis": "Oswald lived at 1026 North Beckley."
+      },
+      {
+        "utt_id": "LJ002-0225",
+        "wer": 0.35,
+        "cer": 0.396,
+        "reference": "The rentals of rooms and fees went to the warden, whose income was two thousand three hundred seventy-two pounds.",
+        "asr_hypothesis": "The rentals of rooms and fees went to the warden, whose income was £2,372."
+      },
+      {
+        "utt_id": "LJ018-0378",
+        "wer": 0.333,
+        "cer": 0.119,
+        "reference": "In Newgate the 'Lennie' mutineers were extremely well behaved.",
+        "asr_hypothesis": "In Newgate, the Lenny Mutant Nears were extremely well behaved."
+      },
+      {
+        "utt_id": "LJ007-0099",
+        "wer": 0.312,
+        "cer": 0.27,
+        "reference": "were the ten persons committed to Newgate by the House of Commons in eighteen thirty-five.",
+        "asr_hypothesis": "where the 10 persons committed to Newgate by the House of Commons in 1835."
+      },
+      {
+        "utt_id": "LJ033-0176",
+        "wer": 0.312,
+        "cer": 0.297,
+        "reference": "taken from the Texas School Book Depository shipping room on November twenty-two, nineteen sixty-three.",
+        "asr_hypothesis": "taken from the Texas School Book Depository Shipping Room on November 22, 1963."
+      },
+      {
+        "utt_id": "LJ016-0330",
+        "wer": 0.286,
+        "cer": 0.355,
+        "reference": "It was read for the first time in March eighteen sixty-six, but did not become law till eighteen sixty-eight.",
+        "asr_hypothesis": "It was read for the first time in March 1866, but did not become law till 1868."
+      },
+      {
+        "utt_id": "LJ033-0183",
+        "wer": 0.267,
+        "cer": 0.271,
+        "reference": "it was not surprising that the replica sack made on December one, nineteen sixty-three,",
+        "asr_hypothesis": "It was not surprising that the replica sack made on December 1, 1963."
+      }
+    ]
+  },
+  "recommendations": [
+    "Inspect 26 duplicate normalized transcripts for potential memorization/leakage across train/eval splits.",
+    "Audit ASR round-trip mismatches (9 / 100 sampled had WER > 0.25; often proper nouns, archaic spellings, or text/audio drift).",
+    "Recording gaps typical of read audiobook corpora: minimal conversational prosody, questions/exclamations, modern numbers/currency/dates, URLs/acronyms, and modern loanwords. Include these explicitly in the evaluation listening sheet."
+  ]
+}

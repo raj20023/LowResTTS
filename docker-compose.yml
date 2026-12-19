@@ -1,0 +1,13 @@
+services:
+  tts-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - TTS_MODELS_DIR=/app/models
+      - TTS_MAX_TEXT_LENGTH=1000
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped

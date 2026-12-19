@@ -1,0 +1,90 @@
+project:
+  name: "LowResTTS-POC"
+  language: "en-US"
+  voice_id: "en_US-ljspeech-medium"
+  speaker_name: "Linda Johnson (LJSpeech single female speaker)"
+  is_client_work: false
+
+dataset:
+  name: "LJSpeech-1.1"
+  url: "https://data.keithito.com/data/speech/LJSpeech-1.1.tar.bz2"
+  license: "Public Domain"
+  format: "ljspeech"
+  raw_dir: "data/raw/LJSpeech-1.1"
+  metadata_file: "data/raw/LJSpeech-1.1/metadata.csv"
+  wavs_dir: "data/raw/LJSpeech-1.1/wavs"
+  expected_sample_rate: 22050
+  expected_channels: 1
+
+assessment:
+  output_dir: "reports/assess"
+  max_audio_files: 0          # 0 = assess all files
+  asr_check:
+    enabled: true
+    model_size: "tiny.en"     # faster-whisper model (MIT license)
+    sample_count: 100         # deterministic stratified sample for round-trip check
+    device: "cpu"
+    compute_type: "int8"
+  silence_db_threshold: -40.0
+  clipping_threshold: 0.99
+  min_duration_sec: 1.0
+  max_duration_sec: 12.0
+  expected_script: "latin"
+  seed: 42
+
+prepare:
+  output_dir: "data/processed/ljspeech"
+  target_sample_rate: 22050
+  target_lufs: -20.0
+  peak_ceiling_db: -1.0
+  trim_top_db: 35.0
+  pad_ms: 80
+  min_duration_sec: 1.0
+  max_duration_sec: 11.0
+  min_snr_db: 15.0
+  max_clip_ratio: 0.005
+  max_silence_ratio: 0.65
+  dedupe_transcripts: false
+  holdout_count: 50           # held-out utterances for objective eval + listening sheet
+  seed: 42
+  phonemizer:
+    backend: "espeak-ng"
+    language: "en-us"
+    fallback_to_chars: false
+  subsets:
+    - name: "30m"
+      target_minutes: 30
+    - name: "1h"
+      target_minutes: 60
+    - name: "full"
+      target_minutes: 0       # 0 = all training utterances
+
+training:
+  framework: "piper1-gpl (VITS)"
+  base_checkpoint_repo: "rhasspy/piper-checkpoints"
+  base_checkpoint_path: "en/en_US/hifi_tts_92/medium/epoch=3642-val_mel=0.3319.ckpt"
+  base_checkpoint_config: "en/en_US/hifi_tts_92/medium/config.json"
+  base_checkpoint_license: "CC BY 4.0 (Hi-Fi TTS reader 92, Cori Samuel)"
+  quality: "medium"
+  sample_rate: 22050
+  batch_size: 16
+  max_epochs_by_subset:
+    "30m": 40
+    "1h": 30
+    "full": 20
+  precision: "16-mixed"
+  seed: 42
+  checkpoint_every_epochs: 5
+  output_root: "runs"
+
+serve:
+  host: "0.0.0.0"
+  port: 8000
+  models_dir: "models"
+  default_voice: "en_US-ljspeech-medium"
+  max_text_length: 1000
+  min_speed: 0.5
+  max_speed: 2.0
+  default_speed: 1.0
+  default_format: "wav"
+  mp3_bitrate: "128k"
